@@ -158,7 +158,7 @@ function renderWelcome() {
       <li>Transfers: port, airport, station, hotel</li>
       <li>Your confirmation, tour pass and chat with your driver</li>
     </ul>
-    <a class="fastmsg" style="margin:18px 0 0" href="${chatLink('I would like to talk to you.')}" target="_blank" rel="noopener">
+    <a class="fastmsg fastwa" style="margin:18px 0 0" href="${chatLink('I would like to talk to you.')}" target="_blank" rel="noopener">
     <span class="fm-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.3l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8zm-3 4.1c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.7 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3l-2-1c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.400-.9-.8-1.400-1.700-1.600-2-.2-.3 0-.4.100-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.100c-.2-.5-.4-.5-.6-.5z"/></svg></span>
     <span class="fm-tx"><b>Send a fast message</b><small>WhatsApp ${esc(CONFIG.phoneDisplay)}</small></span>
     <span class="chev">›</span>
@@ -223,7 +223,7 @@ function renderHome() {
   view.innerHTML = `
   <header class="top">
     <div class="brand"><img src="icons/logo.png" alt="" /><div><div class="sub">${hello},</div><h1>${esc(S.profile.name.split(' ')[0])}</h1></div></div>
-    <a class="icon-btn" href="${chatLink('I would like to talk to you.')}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.3l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8zm-3 4.1c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.7 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3l-2-1c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.400-.9-.8-1.400-1.700-1.600-2-.2-.3 0-.4.100-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.100c-.2-.5-.4-.5-.6-.5z"/></svg></a>
+    <a class="icon-btn fastwa" href="${chatLink('I would like to talk to you.')}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.3l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8zm-3 4.1c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.7 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3l-2-1c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.400-.9-.8-1.400-1.700-1.600-2-.2-.3 0-.4.100-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.100c-.2-.5-.4-.5-.6-.5z"/></svg></a>
   </header>
   ${next ? `
   <a class="mcard" href="#/trip/${next.id}" style="display:block">
@@ -243,7 +243,7 @@ function renderHome() {
     <a href="#/transfer"><span class="qi">🚖</span>Transfer</a>
     <a href="${CONFIG.tourisfied}" target="_blank" rel="noopener"><span class="qi">🌍</span>Other ports</a>
   </div>
-  <a class="fastmsg" href="${chatLink('I would like to talk to you.')}" target="_blank" rel="noopener">
+  <a class="fastmsg fastwa" href="${chatLink('I would like to talk to you.')}" target="_blank" rel="noopener">
     <span class="fm-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.3l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8zm-3 4.1c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.7 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3l-2-1c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.400-.9-.8-1.400-1.700-1.600-2-.2-.3 0-.4.100-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.100c-.2-.5-.4-.5-.6-.5z"/></svg></span>
     <span class="fm-tx"><b>Send a fast message</b><small>WhatsApp ${esc(CONFIG.phoneDisplay)}</small></span>
     <span class="chev">›</span>
@@ -834,3 +834,20 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 router();
+
+// Fast WhatsApp buttons: open the WhatsApp app directly (no extra "open link?" step where the phone allows it)
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a.fastwa');
+  if (!a) return;
+  const ua = navigator.userAgent || '';
+  const web = a.href;
+  const text = decodeURIComponent((web.split('?text=')[1] || ''));
+  const q = `phone=${CONFIG.whatsapp}&text=${encodeURIComponent(text)}`;
+  let target = null;
+  if (/Android/i.test(ua)) target = `intent://send?${q}#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url=${encodeURIComponent(web)};end`;
+  else if (/iPhone|iPad|iPod/i.test(ua)) target = `whatsapp://send?${q}`;
+  if (!target) return; // desktop: normal wa.me link
+  e.preventDefault();
+  location.href = target;
+  if (!/Android/i.test(ua)) setTimeout(() => { if (!document.hidden) location.href = web; }, 1200);
+});

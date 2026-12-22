@@ -1,7 +1,7 @@
 /* Mister Cab — service worker: offline app shell */
-const CACHE = 'mcc-v30';
+const CACHE = 'mcc-v31';
 const SHELL = [
-  './', './index.html', './styles.css?v=30', './config.js?v=30', './data.js?v=30', './confirm.js?v=30', './app.js?v=30',
+  './', './index.html', './styles.css?v=31', './config.js?v=31', './data.js?v=31', './confirm.js?v=31', './app.js?v=31',
   './vendor/qrcode.js', './manifest.webmanifest', './icons/logo.png', './icons/icon-192.png', './icons/icon-512.png',
   './img/amalfi-positano-ravello.jpg', './img/pompei-porta.jpg',
 ];
