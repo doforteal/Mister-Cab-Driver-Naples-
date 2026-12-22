@@ -191,3 +191,6 @@ body.onboarding .tabbar { display: none; }
 .fastmsg .chev { font-size: 22px; }
 .icon-btn { color: #1fa855; }
 .welcome .fastmsg { margin-top: 18px; }
+.fastmsg { background: #128c4a; color: #fff; }
+.fastmsg .fm-tx b, .fastmsg .fm-tx small, .fastmsg .chev { color: #fff; }
+.fastmsg .fm-tx small { opacity: .92; }
