@@ -172,7 +172,7 @@ label.f input { min-width: 0; }
 
 /* ── onboarding ─────────────────────────── */
 .welcome { min-height: 100vh; margin: 0 -16px; padding: calc(40px + env(safe-area-inset-top, 0px)) 22px 40px; color: #fff;
-  background: linear-gradient(180deg, rgba(15,29,48,.55), rgba(15,29,48,.92) 60%), url(img/amalfi-positano-ravello.jpg) center/cover; }
+  background: linear-gradient(180deg, rgba(15,29,48,.55), rgba(15,29,48,.92) 60%), url(img/positano-sera.jpg) center/cover; }
 .welcome img.logo { width: 72px; height: 72px; border-radius: 20px; background: var(--navy); padding: 8px; }
 .welcome h1 { font-family: var(--head); font-size: 34px; line-height: 1.15; margin: 26px 0 10px; }
 .welcome p { opacity: .9; line-height: 1.55; }

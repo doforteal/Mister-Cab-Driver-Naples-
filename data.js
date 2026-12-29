@@ -23,8 +23,10 @@ function scaleRows(scale) {
   });
 }
 
-const IMG_COAST = 'img/amalfi-positano-ravello.jpg';
-const IMG_POMPEII = 'img/pompei-porta.jpg';
+const IMG_COAST = 'img/positano-sera.jpg';
+const IMG_POMPEII = 'img/pompei-strada.jpg';
+const IMG_POSITANO = 'img/positano-sera.jpg';
+const IMG_VAN = 'img/van-mercedes.jpg';
 
 const TOURS = [
   { id: 'opt1', code: 'Opt 1', title: 'Sorrento & Pompeii', tag: 'Pizza or winery', scale: 'A', img: IMG_POMPEII, hue: 18,
@@ -36,13 +38,13 @@ const TOURS = [
   { id: 'opt2b', code: 'Opt 2 Bis', title: 'Ravello & Amalfi + Lunch', tag: 'Off the beaten path', scale: 'A', img: IMG_COAST, hue: 150,
     stops: ['Ravello & Amalfi by land', 'Lunch A: mountain rustic (Conca dei Marini / Monti Lattari)', 'or Lunch B: secluded beach with boat ride and swim'],
     excluded: ['Food & drinks'] },
-  { id: 'opt3', code: 'Opt 3', title: 'Positano, Sorrento & Pompeii', tag: 'Coast + history', scale: 'A', img: IMG_COAST, hue: 30,
+  { id: 'opt3', code: 'Opt 3', title: 'Positano, Sorrento & Pompeii', tag: 'Coast + history', scale: 'A', img: IMG_POSITANO, hue: 30,
     stops: ['Positano downtown', 'Sorrento', 'Pompeii archaeological site'],
     excluded: ['Food', 'Pompeii tickets €20', 'Guide €140 / 2h', 'Winery lunch €50 pp'] },
-  { id: 'opt3b', code: 'Opt 3 Bis', title: 'Positano, Sorrento & Winery', tag: 'Food lovers', scale: 'A', img: IMG_COAST, hue: 330,
+  { id: 'opt3b', code: 'Opt 3 Bis', title: 'Positano, Sorrento & Winery', tag: 'Food lovers', scale: 'A', img: IMG_POSITANO, hue: 330,
     stops: ['Positano', 'Sorrento', 'Vesuvius winery lunch'],
     excluded: ['Winery lunch €50 pp'] },
-  { id: 'opt4', code: 'Opt 4', title: 'Ravello, Amalfi & Positano', tag: 'Full coast', scale: 'A', img: IMG_COAST, hue: 210,
+  { id: 'opt4', code: 'Opt 4', title: 'Ravello, Amalfi & Positano', tag: 'Full coast', scale: 'A', img: IMG_POSITANO, hue: 210,
     stops: ['Ravello — Villa Rufolo (or via Vietri + Minori)', 'Amalfi — Duomo di Sant’Andrea', 'Positano'],
     excluded: ['Food & drinks'] },
   { id: 'opt5', code: 'Opt 5', title: 'Ravello, Amalfi & Pompeii', tag: 'Coast + history', scale: 'A', img: IMG_COAST, hue: 260,

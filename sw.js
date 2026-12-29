@@ -1,9 +1,9 @@
 /* Mister Cab — service worker: offline app shell */
-const CACHE = 'mcc-v35';
+const CACHE = 'mcc-v36';
 const SHELL = [
-  './', './index.html', './styles.css?v=35', './config.js?v=35', './data.js?v=35', './confirm.js?v=35', './app.js?v=35',
+  './', './index.html', './styles.css?v=36', './config.js?v=36', './data.js?v=36', './confirm.js?v=36', './app.js?v=36',
   './vendor/qrcode.js', './manifest.webmanifest', './icons/logo.png', './icons/icon-192.png', './icons/icon-512.png',
-  './img/amalfi-positano-ravello.jpg', './img/pompei-porta.jpg',
+  './img/pompei-strada.jpg', './img/positano-sera.jpg', './img/van-mercedes.jpg',
 ];
 
 self.addEventListener('install', e => {

@@ -491,6 +491,7 @@ function showTerms() {
 function renderTransfer() {
   const p = S.profile;
   view.innerHTML = exploreHeader('transfer') + `
+  <div class="hero" style="height:170px;border-radius:16px;margin:0 0 12px;background-image:url(${IMG_VAN});background-position:center 35%"></div>
   <p class="small muted" style="margin-bottom:6px">Port, airport, station, hotel, Amalfi Coast, Sorrento, Rome… Tell us where and when: we reply with the fare.</p>
   <form id="tr">
     <label class="f">From (airport, port, hotel or address)<input name="from" required placeholder="e.g. Naples Airport, or Hotel Excelsior, Via Partenope 48" /></label>
