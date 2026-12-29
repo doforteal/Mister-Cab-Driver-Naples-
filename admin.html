@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=34" />
+  <link rel="stylesheet" href="styles.css?v=35" />
   <style>
     #view { padding-bottom: 40px; }
     .ok-box { background: #e3efe4; color: #2f5a35; border-radius: 12px; padding: 10px 12px; font-size: 14px; margin-top: 10px; }
@@ -55,31 +55,35 @@
     .dot { width: 6px; height: 6px; border-radius: 50%; }
     .dot.n { background: #2a6496; } .dot.p { background: var(--terra); } .dot.c { background: var(--sage); }
     .cal button.sel .dot.c { background: #9fd6a8; }
-    /* calendar, dark month grid */
-    .darkcal { background: #0d0d10; border-radius: 18px; padding: 10px 6px 8px; color: #fff; margin: 0 -6px; }
-    .darkcal .calnav { margin: 2px 6px 8px; justify-content: center; gap: 14px; }
-    .darkcal .calnav b { font-size: 20px; flex: 1; text-align: center; }
-    .darkcal .calnav button { background: #26262c; color: #fff; border: 0; padding: 7px 14px; }
+    /* calendar, dark month grid (like the phone calendar) */
+    .darkcal { background: #000; border-radius: 18px; padding: 10px 4px 8px; color: #fff; margin: 0 -8px; }
+    .darkcal .calnav { margin: 2px 8px 10px; gap: 8px; justify-content: flex-start; }
+    .darkcal .calnav b { font-size: 30px; flex: 1; text-align: left; font-weight: 700; text-transform: lowercase; }
+    .darkcal .calnav button { background: none; color: #fff; border: 0; padding: 6px 10px; font-size: 22px; }
+    .darkcal .calnav .todaybtn { border: 2px solid #fff; border-radius: 8px; font-size: 14px; padding: 2px 7px; }
     .calg { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
-    .calg .wd { text-align: center; font-size: 11px; font-weight: 700; color: #cfcfd6; padding: 4px 0 6px; }
+    .calg .wd { text-align: center; font-size: 12px; font-weight: 700; color: #fff; padding: 6px 0 8px; }
     .calg .wd.sun, .calg .cd.sun .dn { color: #ff6b6b; }
-    .calg .cd { min-height: 96px; background: #1a1a1f; border: 0; border-radius: 8px; padding: 4px 2px 3px; color: #fff; display: flex; flex-direction: column; gap: 2px; align-items: stretch; text-align: left; cursor: pointer; overflow: hidden; font: inherit; }
-    .calg .cd.empty { background: transparent; cursor: default; }
-    .calg .cd .dn { text-align: center; font-weight: 700; font-size: 14px; line-height: 20px; }
-    .calg .cd.today { outline: 2px solid #fff; outline-offset: -2px; background: #14192b; }
-    .calg .cd.today .dn { background: #fff; color: #000; border-radius: 99px; width: 22px; margin: 0 auto; }
-    .calg .ev { font-size: 9.5px; line-height: 1.15; padding: 1px 2px 1px 4px; border-left: 3px solid; word-break: break-word; max-height: 2.4em; overflow: hidden; background: rgba(255,255,255,.04); }
-    .calg .ev.n { border-color: #6b7cff; } .calg .ev.p { border-color: #b5694d; } .calg .ev.c { border-color: #3ea66b; background: rgba(62,166,107,.25); } .calg .ev.x { border-color: #777; color: #999; text-decoration: line-through; }
+    .calg .cd { min-height: 118px; background: #1b1b1d; border: 0; border-radius: 8px; padding: 5px 2px 3px; color: #fff; display: flex; flex-direction: column; gap: 3px; align-items: stretch; text-align: left; cursor: pointer; overflow: hidden; font: inherit; }
+    .calg .cd.t-p { background: #1d1411; } .calg .cd.t-c { background: #0d2418; } .calg .cd.t-n { background: #11182b; }
+    .calg .cd.other { opacity: .45; }
+    .calg .cd .dn { text-align: center; font-weight: 700; font-size: 15px; line-height: 22px; }
+    .calg .cd.today .dn { background: #fff; color: #000; border-radius: 99px; width: 24px; margin: 0 auto; }
+    .calg .cd.sel { outline: 2px solid #fff; outline-offset: -2px; }
+    .calg .ev { font-size: 11px; line-height: 1.2; padding: 1px 1px 1px 3px; border-left: 3px solid; overflow-wrap: anywhere; max-height: 2.5em; overflow: hidden; }
+    .calg .ev.n { border-color: #6b7cff; } .calg .ev.p { border-color: #b5694d; } .calg .ev.c { border-color: #3ea66b; background: #1f8a4c; } .calg .ev.x { border-color: #777; color: #999; text-decoration: line-through; }
     .calg .more { font-size: 10px; color: #aaa; padding-left: 4px; }
-    .todaybtn { font-size: 12px !important; }
-    .daypop { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; }
-    .daypanel { background: #242428; color: #fff; border-radius: 24px; width: 100%; max-width: 460px; max-height: 80vh; display: flex; flex-direction: column; overflow: hidden; }
-    .dph { display: flex; align-items: baseline; gap: 10px; padding: 18px 20px 12px; background: #1c1c20; }
-    .dph b { font-size: 30px; } .dph span { font-size: 17px; font-weight: 700; flex: 1; text-transform: capitalize; }
+    .daypop { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .daypanel { background: #262628; color: #fff; border-radius: 28px; width: 100%; max-width: 460px; max-height: 80vh; display: flex; flex-direction: column; overflow: hidden; }
+    .dph { display: flex; align-items: baseline; gap: 10px; padding: 20px 22px 14px; background: #1d1d1f; }
+    .dph b { font-size: 32px; } .dph span { font-size: 18px; font-weight: 700; flex: 1; }
     .dph button { border: 0; background: none; color: #ccc; font-size: 20px; cursor: pointer; }
-    .dpb { padding: 10px 14px 16px; overflow: auto; }
-    .daypanel .brow { background: #2e2e33; border-color: #3a3a40; color: #fff; }
-    .daypanel .brow .bt { background: #3a3a44; }
+    .dpb { padding: 6px 18px 20px; overflow: auto; min-height: 120px; }
+    .prow { display: flex; align-items: center; gap: 10px; width: 100%; background: none; border: 0; border-bottom: 1px solid #3a3a3d; color: #fff; text-align: left; padding: 14px 0; cursor: pointer; font: inherit; }
+    .prow .ptime { flex: none; width: 52px; font-weight: 700; font-size: 15px; }
+    .prow .pbar { flex: none; width: 4px; align-self: stretch; border-radius: 2px; background: #b5694d; }
+    .prow .pbar.n { background: #6b7cff; } .prow .pbar.c { background: #3ea66b; } .prow .pbar.x { background: #777; }
+    .prow .pinfo { flex: 1; min-width: 0; } .prow .pinfo b { display: block; font-size: 16px; font-weight: 500; } .prow .pinfo small { color: #aaa; font-size: 13px; }
     .daypanel .small, .daypanel .muted { color: #bbb; }
     .legend { font-size: 12px; color: var(--muted); margin: 8px 0 4px; }
     .legend .dot { display: inline-block; margin: 0 4px 0 8px; }
@@ -219,10 +223,10 @@
   </div>
   <div id="toast" class="toast hidden" role="status"></div>
 
-  <script src="config.js?v=34"></script>
-  <script src="data.js?v=34"></script>
-  <script src="confirm.js?v=34"></script>
-  <script src="admin-vault.js?v=34"></script>
-  <script src="admin.js?v=34"></script>
+  <script src="config.js?v=35"></script>
+  <script src="data.js?v=35"></script>
+  <script src="confirm.js?v=35"></script>
+  <script src="admin-vault.js?v=35"></script>
+  <script src="admin.js?v=35"></script>
 </body>
 </html>

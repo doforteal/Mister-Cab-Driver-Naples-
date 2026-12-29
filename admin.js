@@ -480,21 +480,27 @@ function renderAgenda() {
     const items = ds => list.filter(b => b.d === ds && b.status !== 'cancelled' || (ag.filter === 'cancelled' && b.d === ds));
     const evCls = b => b.status === 'cancelled' ? 'x' : isNewReq(b) ? 'n' : b.status === 'confirmed' ? 'c' : 'p';
     const WD = ['LUN', 'MAR', 'MER', 'GIO', 'VEN', 'SAB', 'DOM'];
-    let cells = WD.map((x, i) => `<div class="wd ${i === 6 ? 'sun' : ''}">${x}</div>`).join('') + '<div class="cd empty"></div>'.repeat(startIdx);
-    for (let d = 1; d <= days; d++) {
-      const ds = `${y}-${pad(m + 1)}-${pad(d)}`;
+    let cells = WD.map((x, i) => `<div class="wd ${i === 6 ? 'sun' : ''}">${x}</div>`).join('');
+    const total = Math.ceil((startIdx + days) / 7) * 7;
+    for (let i = 0; i < total; i++) {
+      const dt = new Date(y, m, 1 - startIdx + i);
+      const ds = `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
+      const other = dt.getMonth() !== m;
       const it = items(ds);
-      const wd = (startIdx + d - 1) % 7;
-      const evs = it.slice(0, 3).map(b => `<div class="ev ${evCls(b)}">${esc(((b.h ? b.h.replace(':', '.') + ' ' : '') + b.n).trim())}</div>`).join('');
-      const more = it.length > 3 ? `<div class="more">+${it.length - 3}</div>` : '';
-      cells += `<button type="button" data-day="${ds}" class="cd ${wd === 6 ? 'sun' : ''} ${ds === t ? 'today' : ''} ${ds === ag.sel ? 'sel' : ''}"><span class="dn">${d}</span>${evs}${more}</button>`;
+      const tint = it.some(isNewReq) ? 't-n' : it.some(b => b.status === 'pending') ? 't-p' : it.length ? 't-c' : '';
+      const evs = it.slice(0, 4).map(b => `<div class="ev ${evCls(b)}">${esc(((b.h ? b.h.replace(':', '.') + ' ' : '') + b.n).trim())}</div>`).join('');
+      const more = it.length > 4 ? `<div class="more">+${it.length - 4}</div>` : '';
+      cells += `<button type="button" data-day="${ds}" class="cd ${tint} ${i % 7 === 6 ? 'sun' : ''} ${other ? 'other' : ''} ${ds === t ? 'today' : ''} ${ds === ag.sel ? 'sel' : ''}"><span class="dn">${dt.getDate()}</span>${evs}${more}</button>`;
     }
     const dayList = ag.sel ? list.filter(b => b.d === ag.sel) : [];
+    const popRow = b => `<button type="button" class="prow" data-open="${esc(b.c)}">
+        <span class="ptime">${b.h ? esc(b.h) : ''}</span><i class="pbar ${evCls(b)}"></i>
+        <span class="pinfo"><b>${esc(b.t)} · ${esc(b.n)}</b><small>${b.p ? esc(b.p) + ' pers. · ' : ''}${esc(b.c)}</small></span>${chipFor(b)}</button>`;
     const pop = ag.sel ? `<div class="daypop"><div class="daypanel">
         <div class="dph"><b>${dObj(ag.sel).getDate()}</b> <span>${dObj(ag.sel).toLocaleDateString('it-IT', { weekday: 'long' })}</span><button type="button" data-closepop="1" aria-label="Chiudi">✕</button></div>
-        <div class="dpb">${dayList.length ? dayList.map(bookingRow).join('') : '<p class="small muted" style="padding:8px 2px">Nessuna prenotazione in questo giorno.</p>'}</div>
+        <div class="dpb">${dayList.length ? dayList.map(popRow).join('') : '<p class="small muted" style="padding:8px 2px">Nessuna prenotazione in questo giorno.</p>'}</div>
       </div></div>` : '';
-    body = `<div class="darkcal"><div class="calnav"><button type="button" data-nav="-1">‹</button><b>${ag.month.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' })}</b><button type="button" data-nav="1">›</button><button type="button" data-nav="0" class="todaybtn">Oggi</button></div>
+    body = `<div class="darkcal"><div class="calnav"><b>${ag.month.toLocaleDateString('it-IT', { month: 'long' })}${ag.month.getFullYear() !== new Date().getFullYear() ? ' ' + ag.month.getFullYear() : ''}</b><button type="button" data-nav="0" class="todaybtn">${new Date().getDate()}</button><button type="button" data-nav="-1">‹</button><button type="button" data-nav="1">›</button></div>
       <div class="calg">${cells}</div></div>
       <div class="legend"><i class="dot n" style="display:inline-block"></i>nuova <i class="dot p" style="display:inline-block"></i>da confermare <i class="dot c" style="display:inline-block"></i>confermata</div>
       ${pop}`;
