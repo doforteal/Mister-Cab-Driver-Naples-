@@ -29,6 +29,7 @@ const IMG_POSITANO = 'img/positano-sera.jpg';
 const IMG_ATRANI = 'img/atrani.jpg', IMG_RAVELLO1 = 'img/ravello-1.jpg', IMG_RAVELLO2 = 'img/ravello-2.jpg', IMG_VINO = 'img/amalfi-vino.jpg', IMG_PGATE = 'img/pompei-porta.jpg', IMG_PVES = 'img/pompei-vesuvio.jpg', IMG_VESUVIO = 'img/vesuvio.jpg';
 const IMG_CASERTA = 'img/caserta.jpg';
 const IMG_SORRENTO = 'img/sorrento.jpg';
+const IMG_POS_T = 'img/positano-tramonto.jpg', IMG_POS_L = 'img/positano-limoni.jpg';
 const IMG_VAN = 'img/van-mercedes.jpg';
 
 const TOURS = [
@@ -41,10 +42,10 @@ const TOURS = [
   { id: 'opt2b', code: 'Opt 2 Bis', title: 'Ravello & Amalfi + Lunch', tag: 'Off the beaten path', scale: 'A', img: IMG_RAVELLO1, hue: 150,
     stops: ['Ravello & Amalfi by land', 'Lunch A: mountain rustic (Conca dei Marini / Monti Lattari)', 'or Lunch B: secluded beach with boat ride and swim'],
     excluded: ['Food & drinks'] },
-  { id: 'opt3', code: 'Opt 3', title: 'Positano, Sorrento & Pompeii', tag: 'Coast + history', scale: 'A', img: IMG_POSITANO, pos: 'center 62%', hue: 30,
+  { id: 'opt3', code: 'Opt 3', title: 'Positano, Sorrento & Pompeii', tag: 'Coast + history', scale: 'A', img: IMG_POS_T, pos: 'center 45%', hue: 30,
     stops: ['Positano downtown', 'Sorrento', 'Pompeii archaeological site'],
     excluded: ['Food', 'Pompeii tickets €20', 'Guide €140 / 2h', 'Winery lunch €50 pp'] },
-  { id: 'opt3b', code: 'Opt 3 Bis', title: 'Positano, Sorrento & Winery', tag: 'Food lovers', scale: 'A', img: IMG_VINO, pos: 'center 30%', hue: 330,
+  { id: 'opt3b', code: 'Opt 3 Bis', title: 'Positano, Sorrento & Winery', tag: 'Food lovers', scale: 'A', img: IMG_POS_L, pos: 'center 55%', hue: 330,
     stops: ['Positano', 'Sorrento', 'Vesuvius winery lunch'],
     excluded: ['Winery lunch €50 pp'] },
   { id: 'opt4', code: 'Opt 4', title: 'Ravello, Amalfi & Positano', tag: 'Full coast', scale: 'A', img: IMG_RAVELLO2, hue: 210,
