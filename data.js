@@ -30,6 +30,7 @@ const IMG_ATRANI = 'img/atrani.jpg', IMG_RAVELLO1 = 'img/ravello-1.jpg', IMG_RAV
 const IMG_CASERTA = 'img/caserta.jpg';
 const IMG_SORRENTO = 'img/sorrento.jpg';
 const IMG_POS_T = 'img/positano-tramonto.jpg', IMG_POS_L = 'img/positano-limoni.jpg';
+const IMG_DUOMO = 'img/amalfi-duomo.jpg';
 const IMG_VAN = 'img/van-mercedes.jpg';
 
 const TOURS = [
@@ -51,7 +52,7 @@ const TOURS = [
   { id: 'opt4', code: 'Opt 4', title: 'Ravello, Amalfi & Positano', tag: 'Full coast', scale: 'A', img: IMG_RAVELLO2, hue: 210,
     stops: ['Ravello — Villa Rufolo (or via Vietri + Minori)', 'Amalfi — Duomo di Sant’Andrea', 'Positano'],
     excluded: ['Food & drinks'] },
-  { id: 'opt5', code: 'Opt 5', title: 'Ravello, Amalfi & Pompeii', tag: 'Coast + history', scale: 'A', img: IMG_PVES, hue: 260,
+  { id: 'opt5', code: 'Opt 5', title: 'Ravello, Amalfi & Pompeii', tag: 'Coast + history', scale: 'A', img: IMG_DUOMO, pos: 'center 40%', hue: 260,
     stops: ['Ravello', 'Amalfi', 'Pompeii archaeological site'],
     excluded: ['Food', 'Pompeii tickets €20', 'Guide €140 / 2h', 'Winery lunch €45 pp'] },
   { id: 'opt6', code: 'Opt 6', title: 'Vesuvius, Winery & Pompeii', tag: 'Volcano day', scale: 'B', img: IMG_VESUVIO, hue: 10,

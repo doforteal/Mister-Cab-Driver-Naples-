@@ -1,9 +1,9 @@
 /* Mister Cab — service worker: offline app shell */
-const CACHE = 'mcc-v40';
+const CACHE = 'mcc-v41';
 const SHELL = [
-  './', './index.html', './styles.css?v=40', './config.js?v=40', './data.js?v=40', './confirm.js?v=40', './app.js?v=40',
+  './', './index.html', './styles.css?v=41', './config.js?v=41', './data.js?v=41', './confirm.js?v=41', './app.js?v=41',
   './vendor/qrcode.js', './manifest.webmanifest', './icons/logo.png', './icons/icon-192.png', './icons/icon-512.png',
-  './img/pompei-strada.jpg', './img/positano-sera.jpg', './img/van-mercedes.jpg', './img/positano-tramonto.jpg', './img/positano-limoni.jpg', './img/sorrento.jpg', './img/caserta.jpg', './img/atrani.jpg', './img/ravello-1.jpg', './img/ravello-2.jpg', './img/amalfi-vino.jpg', './img/pompei-porta.jpg', './img/pompei-vesuvio.jpg', './img/vesuvio.jpg',
+  './img/pompei-strada.jpg', './img/positano-sera.jpg', './img/van-mercedes.jpg', './img/amalfi-duomo.jpg', './img/positano-tramonto.jpg', './img/positano-limoni.jpg', './img/sorrento.jpg', './img/caserta.jpg', './img/atrani.jpg', './img/ravello-1.jpg', './img/ravello-2.jpg', './img/amalfi-vino.jpg', './img/pompei-porta.jpg', './img/pompei-vesuvio.jpg', './img/vesuvio.jpg',
 ];
 
 self.addEventListener('install', e => {
