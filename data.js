@@ -27,6 +27,7 @@ const IMG_COAST = 'img/positano-sera.jpg';
 const IMG_POMPEII = 'img/pompei-strada.jpg';
 const IMG_POSITANO = 'img/positano-sera.jpg';
 const IMG_ATRANI = 'img/atrani.jpg', IMG_RAVELLO1 = 'img/ravello-1.jpg', IMG_RAVELLO2 = 'img/ravello-2.jpg', IMG_VINO = 'img/amalfi-vino.jpg', IMG_PGATE = 'img/pompei-porta.jpg', IMG_PVES = 'img/pompei-vesuvio.jpg', IMG_VESUVIO = 'img/vesuvio.jpg';
+const IMG_CASERTA = 'img/caserta.jpg';
 const IMG_VAN = 'img/van-mercedes.jpg';
 
 const TOURS = [
@@ -57,10 +58,10 @@ const TOURS = [
   { id: 'opt7', code: 'Opt 7', title: 'Pompeii & Herculaneum', tag: 'Ancient Rome', scale: 'B', img: IMG_POMPEII, hue: 40,
     stops: ['Pompeii', 'Herculaneum', 'Pizza or winery lunch'],
     excluded: ['Tickets €20', 'Winery lunch €50 pp', 'Guide €140 / 2h'] },
-  { id: 'opt8', code: 'Opt 8', title: 'Royal Palace of Caserta & Pompeii', tag: 'Royal day', scale: 'O8', img: IMG_VAN, hue: 280,
+  { id: 'opt8', code: 'Opt 8', title: 'Royal Palace of Caserta & Pompeii', tag: 'Royal day', scale: 'O8', img: IMG_CASERTA, hue: 280,
     stops: ['Royal Palace of Caserta', 'Winery or lunch break', 'Pompeii'],
     excluded: ['Food', 'Tickets', 'Guide'] },
-  { id: 'opt8b', code: 'Opt 8 Bis', title: 'Caserta & Casertavecchia', tag: 'Slow day', scale: 'O8b', img: IMG_VAN, hue: 100,
+  { id: 'opt8b', code: 'Opt 8 Bis', title: 'Caserta & Casertavecchia', tag: 'Slow day', scale: 'O8b', img: IMG_CASERTA, hue: 100,
     stops: ['Royal Palace of Caserta', 'Medieval Casertavecchia', 'Trattoria lunch'],
     excluded: ['Food', 'Palace tickets', 'Guide'] },
 ];
