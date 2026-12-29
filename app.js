@@ -188,7 +188,7 @@ function tourCard(t, cls = 'tcard') {
   const from = SCALES[t.scale][0].price;
   return `
   <a class="${cls}" href="#/tour/${t.id}">
-    <div class="ph" style="background-image:url(${t.img})"><span class="badge">${esc(t.code)}</span></div>
+    <div class="ph" style="background-image:url(${t.img});background-position:${t.pos || 'center'}"><span class="badge">${esc(t.code)}</span></div>
     <div class="bd"><div><h3>${esc(t.title)}</h3><div class="from">${esc(t.tag)}</div></div>
     ${cls === 'tile' ? `<div class="from" style="text-align:right">from<br><b>${eur(from)}</b></div>` : `<div class="from">from <b>${eur(from)}</b> per vehicle</div>`}</div>
   </a>`;
@@ -379,7 +379,7 @@ function renderTour(id) {
   const t = tourById(id);
   if (!t) { location.hash = '#/explore'; return; }
   view.innerHTML = `
-  <div class="hero" style="background-image:url(${t.img})"><a class="back" href="#/explore">‹ Explore</a><span class="hcode">${esc(t.code)} · Private day tour</span></div>
+  <div class="hero" style="background-image:url(${t.img});background-position:${t.pos || 'center'}"><a class="back" href="#/explore">‹ Explore</a><span class="hcode">${esc(t.code)} · Private day tour</span></div>
   <h1 class="detail-title">${esc(t.title)}</h1>
   <p class="small muted">About 8 hours · pick-up at the Port of Naples, station, airport, hotel or B&B${t.note ? '<br>' + esc(t.note) : ''}</p>
   <h2 class="sec">Your day</h2>
