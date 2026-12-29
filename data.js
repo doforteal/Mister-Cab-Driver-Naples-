@@ -37,7 +37,7 @@ const TOURS = [
   { id: 'opt1', code: 'Opt 1', title: 'Sorrento & Pompeii', tag: 'Pizza or winery', scale: 'A', img: IMG_SORRENTO, pos: 'center 55%', hue: 18,
     stops: ['Sorrento — free time in the old town', 'Pompeii archaeological site (about 2h)', 'Neapolitan pizza or Vesuvius winery lunch'],
     excluded: ['Food', 'Winery lunch €50 pp', 'Pompeii tickets €20', 'Guide €140 / 2h'] },
-  { id: 'opt2', code: 'Opt 2', title: 'Amalfi Coast Highlights', tag: 'Most popular', scale: 'A', img: IMG_ATRANI, hue: 200,
+  { id: 'opt2', code: 'Opt 2', title: 'Ravello, Amalfi & Sorrento', tag: 'Most popular', scale: 'A', img: IMG_ATRANI, hue: 200,
     stops: ['Ravello (or via Vietri + Minori)', 'Amalfi town', 'Positano viewpoint', 'Sorrento — free time / lunch'],
     excluded: ['Food & drinks'], note: 'Also from Salerno, Sorrento, Positano and Amalfi.' },
   { id: 'opt2b', code: 'Opt 2 Bis', title: 'Ravello & Amalfi + Lunch', tag: 'Off the beaten path', scale: 'A', img: IMG_RAVELLO1, hue: 150,
