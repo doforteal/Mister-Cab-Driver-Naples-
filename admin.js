@@ -478,18 +478,26 @@ function renderAgenda() {
     const days = new Date(y, m + 1, 0).getDate();
     const t = todayISO();
     const items = ds => list.filter(b => b.d === ds && b.status !== 'cancelled' || (ag.filter === 'cancelled' && b.d === ds));
-    let cells = ['L', 'M', 'M', 'G', 'V', 'S', 'D'].map(x => `<div class="wd">${x}</div>`).join('') + '<button class="empty" disabled></button>'.repeat(startIdx);
+    const evCls = b => b.status === 'cancelled' ? 'x' : isNewReq(b) ? 'n' : b.status === 'confirmed' ? 'c' : 'p';
+    const WD = ['LUN', 'MAR', 'MER', 'GIO', 'VEN', 'SAB', 'DOM'];
+    let cells = WD.map((x, i) => `<div class="wd ${i === 6 ? 'sun' : ''}">${x}</div>`).join('') + '<div class="cd empty"></div>'.repeat(startIdx);
     for (let d = 1; d <= days; d++) {
       const ds = `${y}-${pad(m + 1)}-${pad(d)}`;
       const it = items(ds);
-      const dots = (it.some(isNewReq) ? '<i class="dot n"></i>' : '') + (it.some(b => b.status === 'pending' && !b.isNew) ? '<i class="dot p"></i>' : '') + (it.some(b => b.status === 'confirmed') ? '<i class="dot c"></i>' : '');
-      cells += `<button type="button" data-day="${ds}" class="${ds === t ? 'today' : ''} ${ds === ag.sel ? 'sel' : ''}">${d}<span class="dots">${dots}</span></button>`;
+      const wd = (startIdx + d - 1) % 7;
+      const evs = it.slice(0, 3).map(b => `<div class="ev ${evCls(b)}">${esc(((b.h ? b.h.replace(':', '.') + ' ' : '') + b.n).trim())}</div>`).join('');
+      const more = it.length > 3 ? `<div class="more">+${it.length - 3}</div>` : '';
+      cells += `<button type="button" data-day="${ds}" class="cd ${wd === 6 ? 'sun' : ''} ${ds === t ? 'today' : ''} ${ds === ag.sel ? 'sel' : ''}"><span class="dn">${d}</span>${evs}${more}</button>`;
     }
     const dayList = ag.sel ? list.filter(b => b.d === ag.sel) : [];
-    body = `<div class="calnav"><button type="button" data-nav="-1">‹</button><b>${ag.month.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' })}</b><button type="button" data-nav="1">›</button></div>
-      <div class="cal">${cells}</div>
-      <div class="legend"><i class="dot n" style="display:inline-block"></i>nuova <i class="dot p" style="display:inline-block"></i>da confermare <i class="dot c" style="display:inline-block"></i>confermata · <a href="#" data-nav="0" style="text-decoration:underline">oggi</a></div>
-      ${ag.sel ? `<div class="dayh">${fmtDayHead(ag.sel)}</div>${dayList.length ? dayList.map(bookingRow).join('') : '<p class="small muted">Nessuna prenotazione in questo giorno.</p>'}` : '<p class="small muted" style="margin-top:10px">Tocca un giorno per vedere le prenotazioni.</p>'}`;
+    const pop = ag.sel ? `<div class="daypop"><div class="daypanel">
+        <div class="dph"><b>${dObj(ag.sel).getDate()}</b> <span>${dObj(ag.sel).toLocaleDateString('it-IT', { weekday: 'long' })}</span><button type="button" data-closepop="1" aria-label="Chiudi">✕</button></div>
+        <div class="dpb">${dayList.length ? dayList.map(bookingRow).join('') : '<p class="small muted" style="padding:8px 2px">Nessuna prenotazione in questo giorno.</p>'}</div>
+      </div></div>` : '';
+    body = `<div class="darkcal"><div class="calnav"><button type="button" data-nav="-1">‹</button><b>${ag.month.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' })}</b><button type="button" data-nav="1">›</button><button type="button" data-nav="0" class="todaybtn">Oggi</button></div>
+      <div class="calg">${cells}</div></div>
+      <div class="legend"><i class="dot n" style="display:inline-block"></i>nuova <i class="dot p" style="display:inline-block"></i>da confermare <i class="dot c" style="display:inline-block"></i>confermata</div>
+      ${pop}`;
   }
 
   $('#agenda-body').innerHTML = `
@@ -500,18 +508,19 @@ function renderAgenda() {
 }
 
 $('#agenda-body').addEventListener('click', e => {
-  const t = e.target.closest('[data-open],[data-av],[data-f],[data-nav],[data-day]');
+  if (e.target.classList.contains('daypop')) { ag.sel = null; return renderAgenda(); }
+  const t = e.target.closest('[data-open],[data-av],[data-f],[data-nav],[data-day],[data-closepop]');
   if (!t) return;
   e.preventDefault();
-  if (t.dataset.open) return openBooking(t.dataset.open);
+  if (t.dataset.closepop) { ag.sel = null; return renderAgenda(); }
+  if (t.dataset.open) { ag.sel = null; return openBooking(t.dataset.open); }
   if (t.dataset.av) ag.view = t.dataset.av;
   if (t.dataset.f) ag.filter = t.dataset.f;
-  if (t.dataset.day) ag.sel = ag.sel === t.dataset.day ? null : t.dataset.day;
+  if (t.dataset.day) ag.sel = t.dataset.day;
   if (t.dataset.nav !== undefined) {
     const n = +t.dataset.nav;
     const base = n === 0 ? new Date() : ag.month;
     ag.month = new Date(base.getFullYear(), base.getMonth() + n, 1);
-    if (n === 0) ag.sel = todayISO();
   }
   renderAgenda();
 });
