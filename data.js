@@ -28,10 +28,11 @@ const IMG_POMPEII = 'img/pompei-strada.jpg';
 const IMG_POSITANO = 'img/positano-sera.jpg';
 const IMG_ATRANI = 'img/atrani.jpg', IMG_RAVELLO1 = 'img/ravello-1.jpg', IMG_RAVELLO2 = 'img/ravello-2.jpg', IMG_VINO = 'img/amalfi-vino.jpg', IMG_PGATE = 'img/pompei-porta.jpg', IMG_PVES = 'img/pompei-vesuvio.jpg', IMG_VESUVIO = 'img/vesuvio.jpg';
 const IMG_CASERTA = 'img/caserta.jpg';
+const IMG_SORRENTO = 'img/sorrento.jpg';
 const IMG_VAN = 'img/van-mercedes.jpg';
 
 const TOURS = [
-  { id: 'opt1', code: 'Opt 1', title: 'Sorrento & Pompeii', tag: 'Pizza or winery', scale: 'A', img: IMG_PGATE, pos: 'center 20%', hue: 18,
+  { id: 'opt1', code: 'Opt 1', title: 'Sorrento & Pompeii', tag: 'Pizza or winery', scale: 'A', img: IMG_SORRENTO, pos: 'center 55%', hue: 18,
     stops: ['Sorrento — free time in the old town', 'Pompeii archaeological site (about 2h)', 'Neapolitan pizza or Vesuvius winery lunch'],
     excluded: ['Food', 'Winery lunch €50 pp', 'Pompeii tickets €20', 'Guide €140 / 2h'] },
   { id: 'opt2', code: 'Opt 2', title: 'Amalfi Coast Highlights', tag: 'Most popular', scale: 'A', img: IMG_ATRANI, hue: 200,
